@@ -1,0 +1,33 @@
+[project]
+name = "bloger-with-flask"
+version = "2.0.0"
+description = "現代化 Flask 部落格應用程式 - 支援使用者認證、文章管理與評論功能"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+    { name = "appfromape" }
+]
+keywords = ["flask", "blog", "web", "python"]
+
+dependencies = [
+    "flask>=3.0.0",
+    "flask-sqlalchemy>=3.1.0",
+    "flask-login>=0.6.0",
+    "flask-wtf>=1.2.0",
+    "flask-ckeditor>=0.5.0",
+    "python-dotenv>=1.0.0",
+    "email-validator>=2.1.0",
+    "gunicorn>=21.0.0",
+    "werkzeug>=3.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[tool.uv]
+dev-dependencies = [
+    "pytest>=8.0.0",
+]

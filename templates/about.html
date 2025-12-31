@@ -1,0 +1,77 @@
+{% include "header.html" %}
+
+<!-- 主視覺區 -->
+<header class="masthead"
+  style="background-image: url('https://images.unsplash.com/photo-1533227268428-f9ed0900fb3b?ixid=MXwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHw%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=1479&q=80')">
+  <div class="overlay"></div>
+  <div class="container">
+    <div class="page-heading animate-fade-in-up">
+      <h1>關於我</h1>
+      <span class="subheading">一個熱愛分享的程式猿</span>
+    </div>
+  </div>
+</header>
+
+<!-- 關於內容 -->
+<main class="container">
+  <div class="content-container animate-fade-in-up" style="animation-delay: 0.2s">
+
+    <div
+      style="background: var(--bg-glass); border: 1px solid var(--border-glass); border-radius: var(--radius-xl); padding: var(--spacing-2xl); margin-bottom: var(--spacing-xl);">
+      <h2 style="font-size: 1.5rem; margin-bottom: var(--spacing-lg); color: var(--accent-primary);">
+        <i class="fas fa-quote-left" style="margin-right: var(--spacing-sm);"></i>
+        科技來自人性 | 網路改變人心
+      </h2>
+      <p style="color: var(--text-secondary); line-height: 1.8;">
+        大家好！我是程式猿，一個熱愛科技與分享的創作者。這個部落格是用來記錄我在程式開發、科技應用方面的心得與學習筆記。
+      </p>
+    </div>
+
+    <div
+      style="background: var(--bg-glass); border: 1px solid var(--border-glass); border-radius: var(--radius-xl); padding: var(--spacing-2xl);">
+      <h3 style="font-size: 1.25rem; margin-bottom: var(--spacing-lg);">
+        <i class="fab fa-youtube" style="color: #ff0000; margin-right: var(--spacing-sm);"></i>
+        歡迎訂閱我的頻道
+      </h3>
+
+      <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: var(--spacing-lg);">
+        這個頻道會介紹一些我認為非常好用的 App，或一些好用的網站。如果我的頻道對您有幫助的話，請幫我按個訂閱點個讚，就是對我最好的鼓勵！
+      </p>
+
+      <a href="https://reurl.cc/59Qqy" class="btn btn-primary" target="_blank" rel="noopener">
+        <i class="fab fa-youtube"></i> 訂閱程式猿 YouTube 頻道
+      </a>
+    </div>
+
+    <!-- 技能區塊 -->
+    <div style="margin-top: var(--spacing-xl);">
+      <h3 style="text-align: center; margin-bottom: var(--spacing-xl);">我的技能</h3>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: var(--spacing-md);">
+        <div
+          style="background: var(--bg-glass); border: 1px solid var(--border-glass); border-radius: var(--radius-md); padding: var(--spacing-lg); text-align: center;">
+          <i class="fab fa-python" style="font-size: 2rem; color: #3776ab; margin-bottom: var(--spacing-sm);"></i>
+          <p style="margin: 0; font-size: 0.9rem;">Python</p>
+        </div>
+        <div
+          style="background: var(--bg-glass); border: 1px solid var(--border-glass); border-radius: var(--radius-md); padding: var(--spacing-lg); text-align: center;">
+          <i class="fab fa-js" style="font-size: 2rem; color: #f7df1e; margin-bottom: var(--spacing-sm);"></i>
+          <p style="margin: 0; font-size: 0.9rem;">JavaScript</p>
+        </div>
+        <div
+          style="background: var(--bg-glass); border: 1px solid var(--border-glass); border-radius: var(--radius-md); padding: var(--spacing-lg); text-align: center;">
+          <i class="fab fa-html5" style="font-size: 2rem; color: #e34f26; margin-bottom: var(--spacing-sm);"></i>
+          <p style="margin: 0; font-size: 0.9rem;">HTML/CSS</p>
+        </div>
+        <div
+          style="background: var(--bg-glass); border: 1px solid var(--border-glass); border-radius: var(--radius-md); padding: var(--spacing-lg); text-align: center;">
+          <i class="fas fa-flask"
+            style="font-size: 2rem; color: var(--accent-primary); margin-bottom: var(--spacing-sm);"></i>
+          <p style="margin: 0; font-size: 0.9rem;">Flask</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+{% include "footer.html" %}

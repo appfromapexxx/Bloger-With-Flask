@@ -1,0 +1,101 @@
+{% include "header.html" %}
+
+<!-- 主視覺區 -->
+<header class="masthead"
+  style="background-image: url('https://images.unsplash.com/photo-1556155092-490a1ba16284?ixid=MXwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHw%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80')">
+  <div class="overlay"></div>
+  <div class="container">
+    <div class="site-heading animate-fade-in-up">
+      <h1>程式猿的部落格</h1>
+      <span class="subheading">一個記錄程式開發大小事的網站</span>
+    </div>
+  </div>
+</header>
+
+<!-- 主要內容 -->
+<main class="container">
+  <div class="content-container">
+
+    <!-- 文章列表 -->
+    {% if all_posts %}
+    <div class="posts-list">
+      {% for post in all_posts %}
+      <article class="post-preview animate-fade-in-up" style="animation-delay: {{ loop.index * 0.1 }}s">
+        <a href="{{ url_for('show_post', post_id=post.id) }}">
+          <h2 class="post-title">{{ post.title }}</h2>
+          <h3 class="post-subtitle">{{ post.subtitle }}</h3>
+        </a>
+        <p class="post-meta">
+          <span class="author">{{ post.author.name }}</span>
+          <span>發布於 {{ post.date }}</span>
+          {% if current_user.is_authenticated and current_user.id == 1 %}
+          <a href="{{ url_for('delete_post', post_id=post.id) }}" class="delete-btn" title="刪除文章"
+            onclick="return confirm('確定要刪除這篇文章嗎？')">
+            <i class="fas fa-trash-alt"></i>
+          </a>
+          {% endif %}
+        </p>
+      </article>
+      {% endfor %}
+    </div>
+
+    <!-- 分頁 -->
+    {% if pagination and pagination.pages > 1 %}
+    <nav class="pagination" aria-label="文章分頁">
+      {% if pagination.has_prev %}
+      <a href="{{ url_for('get_all_posts', page=pagination.prev_num) }}" aria-label="上一頁">
+        <i class="fas fa-chevron-left"></i>
+      </a>
+      {% else %}
+      <span class="disabled" aria-disabled="true">
+        <i class="fas fa-chevron-left"></i>
+      </span>
+      {% endif %}
+
+      {% for page_num in pagination.iter_pages(left_edge=1, right_edge=1, left_current=1, right_current=2) %}
+      {% if page_num %}
+      {% if page_num == pagination.page %}
+      <span class="active" aria-current="page">{{ page_num }}</span>
+      {% else %}
+      <a href="{{ url_for('get_all_posts', page=page_num) }}">{{ page_num }}</a>
+      {% endif %}
+      {% else %}
+      <span class="ellipsis">…</span>
+      {% endif %}
+      {% endfor %}
+
+      {% if pagination.has_next %}
+      <a href="{{ url_for('get_all_posts', page=pagination.next_num) }}" aria-label="下一頁">
+        <i class="fas fa-chevron-right"></i>
+      </a>
+      {% else %}
+      <span class="disabled" aria-disabled="true">
+        <i class="fas fa-chevron-right"></i>
+      </span>
+      {% endif %}
+    </nav>
+    {% endif %}
+
+    {% else %}
+    <!-- 無文章時顯示 -->
+    <div class="text-center" style="padding: var(--spacing-3xl) 0;">
+      <i class="fas fa-newspaper"
+        style="font-size: 4rem; color: var(--text-tertiary); margin-bottom: var(--spacing-lg);"></i>
+      <h2 style="color: var(--text-secondary);">目前還沒有文章</h2>
+      <p style="color: var(--text-tertiary);">敬請期待精彩內容</p>
+    </div>
+    {% endif %}
+
+    <!-- 管理員：新增文章按鈕 -->
+    {% if current_user.is_authenticated and current_user.id == 1 %}
+    <div class="text-center" style="margin-top: var(--spacing-xl);">
+      <a class="btn btn-primary" href="{{ url_for('add_new_post') }}">
+        <i class="fas fa-plus"></i> 新增文章
+      </a>
+    </div>
+    {% endif %}
+
+  </div>
+</main>
+
+{% include "footer.html" %}

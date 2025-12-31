@@ -1,0 +1,116 @@
+{% include "header.html" %}
+
+<!-- 主視覺區 -->
+<header class="masthead"
+  style="background-image: url('https://images.unsplash.com/photo-1557200134-90327ee9fafa?ixid=MXwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHw%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80')">
+  <div class="overlay"></div>
+  <div class="container">
+    <div class="page-heading animate-fade-in-up">
+      <h1>聯絡我</h1>
+      <span class="subheading">有任何問題都歡迎與我聯繫</span>
+    </div>
+  </div>
+</header>
+
+<!-- 聯絡內容 -->
+<main class="container">
+  <div class="content-container animate-fade-in-up" style="animation-delay: 0.2s">
+
+    <!-- 聯絡資訊卡片 -->
+    <div
+      style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--spacing-lg); margin-bottom: var(--spacing-2xl);">
+      <div
+        style="background: var(--bg-glass); border: 1px solid var(--border-glass); border-radius: var(--radius-lg); padding: var(--spacing-xl); text-align: center;">
+        <i class="fas fa-envelope"
+          style="font-size: 2rem; color: var(--accent-primary); margin-bottom: var(--spacing-md);"></i>
+        <h4 style="font-size: 1rem; margin-bottom: var(--spacing-sm);">電子郵件</h4>
+        <p style="color: var(--text-secondary); font-size: 0.9rem; margin: 0;">appfromape@email.com</p>
+      </div>
+      <div
+        style="background: var(--bg-glass); border: 1px solid var(--border-glass); border-radius: var(--radius-lg); padding: var(--spacing-xl); text-align: center;">
+        <i class="fab fa-youtube" style="font-size: 2rem; color: #ff0000; margin-bottom: var(--spacing-md);"></i>
+        <h4 style="font-size: 1rem; margin-bottom: var(--spacing-sm);">YouTube</h4>
+        <a href="https://reurl.cc/59Qqy" style="color: var(--accent-primary); font-size: 0.9rem;" target="_blank"
+          rel="noopener">程式猿頻道</a>
+      </div>
+      <div
+        style="background: var(--bg-glass); border: 1px solid var(--border-glass); border-radius: var(--radius-lg); padding: var(--spacing-xl); text-align: center;">
+        <i class="fab fa-github"
+          style="font-size: 2rem; color: var(--text-primary); margin-bottom: var(--spacing-md);"></i>
+        <h4 style="font-size: 1rem; margin-bottom: var(--spacing-sm);">GitHub</h4>
+        <a href="https://github.com/appfromape" style="color: var(--accent-primary); font-size: 0.9rem;" target="_blank"
+          rel="noopener">@appfromape</a>
+      </div>
+    </div>
+
+    <!-- 聯絡表單 -->
+    <div class="form-container" style="max-width: 600px;">
+      <h2 class="text-center mb-4" style="font-size: 1.5rem;">傳送訊息</h2>
+      <p class="text-center" style="color: var(--text-tertiary); margin-bottom: var(--spacing-xl);">
+        我會盡快回覆您的訊息！
+      </p>
+
+      <form name="contactForm" id="contactForm" novalidate>
+        <div class="form-group">
+          <label for="name">姓名</label>
+          <input type="text" class="form-control" id="name" name="name" placeholder="您的姓名" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email">電子郵件</label>
+          <input type="email" class="form-control" id="email" name="email" placeholder="your@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="subject">主旨</label>
+          <input type="text" class="form-control" id="subject" name="subject" placeholder="訊息主旨">
+        </div>
+
+        <div class="form-group">
+          <label for="message">訊息內容</label>
+          <textarea class="form-control" id="message" name="message" rows="5" placeholder="請輸入您想說的話..."
+            required></textarea>
+        </div>
+
+        <div class="form-group" style="margin-top: var(--spacing-xl);">
+          <button type="submit" class="btn btn-primary" style="width: 100%;">
+            <i class="fas fa-paper-plane"></i> 送出訊息
+          </button>
+        </div>
+      </form>
+
+      <div id="formResult" style="margin-top: var(--spacing-lg); display: none;"></div>
+    </div>
+
+  </div>
+</main>
+
+<script>
+  // 簡易表單處理（展示用）
+  document.getElementById('contactForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    const resultDiv = document.getElementById('formResult');
+    resultDiv.style.display = 'block';
+    resultDiv.innerHTML = `
+        <div style="background: rgba(34, 197, 94, 0.1); border: 1px solid rgba(34, 197, 94, 0.3); border-radius: var(--radius-md); padding: var(--spacing-lg); text-align: center;">
+          <i class="fas fa-check-circle" style="font-size: 2rem; color: var(--success); margin-bottom: var(--spacing-sm);"></i>
+          <p style="color: var(--success); margin: 0;">訊息已送出！感謝您的來信，我會盡快回覆。</p>
+        </div>
+      `;
+
+    // 重置表單
+    this.reset();
+
+    // 5秒後隱藏成功訊息
+    setTimeout(() => {
+      resultDiv.style.opacity = '0';
+      setTimeout(() => {
+        resultDiv.style.display = 'none';
+        resultDiv.style.opacity = '1';
+      }, 300);
+    }, 5000);
+  });
+</script>
+
+{% include "footer.html" %}

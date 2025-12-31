@@ -1,0 +1,102 @@
+{% include "header.html" %}
+
+<!-- 主視覺區 -->
+<header class="masthead" style="background-image: url('{{ post.img_url }}')">
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="post-heading animate-fade-in-up">
+            <h1>{{ post.title }}</h1>
+            <h2 class="subheading">{{ post.subtitle }}</h2>
+            <span class="meta">
+                <span class="author" style="color: var(--accent-primary);">{{ post.author.name }}</span>
+                發布於 {{ post.date }}
+            </span>
+        </div>
+    </div>
+</header>
+
+<!-- 文章內容 -->
+<article>
+    <div class="container">
+        <div class="content-container animate-fade-in-up" style="animation-delay: 0.2s">
+            <!-- 文章本文 -->
+            <div class="article-body">
+                {{ post.body|safe }}
+            </div>
+
+            <!-- 管理員編輯按鈕 -->
+            {% if current_user.is_authenticated and current_user.id == 1 %}
+            <div class="text-center" style="margin-top: var(--spacing-2xl);">
+                <a class="btn btn-primary" href="{{ url_for('edit_post', post_id=post.id) }}">
+                    <i class="fas fa-edit"></i> 編輯文章
+                </a>
+            </div>
+            {% endif %}
+
+            <!-- 評論區 -->
+            <section class="comments-section animate-fade-in-up" style="animation-delay: 0.3s">
+                <h3>
+                    <i class="fas fa-comments" style="color: var(--accent-primary);"></i>
+                    評論區 ({{ post.comments|length }})
+                </h3>
+
+                <!-- 評論表單 -->
+                {% if current_user.is_authenticated %}
+                <div class="comment-form" style="margin-bottom: var(--spacing-2xl);">
+                    <form method="POST" action="{{ url_for('show_post', post_id=post.id) }}" novalidate>
+                        {{ form.hidden_tag() }}
+
+                        <div class="form-group">
+                            {{ ckeditor.load() }}
+                            {{ ckeditor.config(name='comment_text') }}
+                            {{ form.comment_text(class="form-control") }}
+                        </div>
+
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-paper-plane"></i> 發表評論
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                {% else %}
+                <div
+                    style="background: var(--bg-glass); border: 1px solid var(--border-glass); border-radius: var(--radius-md); padding: var(--spacing-xl); text-align: center; margin-bottom: var(--spacing-2xl);">
+                    <p style="color: var(--text-secondary); margin: 0;">
+                        <i class="fas fa-lock" style="margin-right: var(--spacing-sm);"></i>
+                        請 <a href="{{ url_for('login') }}" style="color: var(--accent-primary);">登入</a>
+                        或 <a href="{{ url_for('register') }}" style="color: var(--accent-primary);">註冊</a>
+                        後發表評論
+                    </p>
+                </div>
+                {% endif %}
+
+                <!-- 評論列表 -->
+                {% if post.comments %}
+                <ul class="commentList">
+                    {% for comment in post.comments %}
+                    <li class="animate-fade-in-up" style="animation-delay: {{ loop.index * 0.05 }}s">
+                        <div class="commenterImage">
+                            <img src="{{ comment.comment_author.email | gravatar }}"
+                                alt="{{ comment.comment_author.name }}" loading="lazy">
+                        </div>
+                        <div class="commentText">
+                            <span class="sub-text">{{ comment.comment_author.name }}</span>
+                            {{ comment.text|safe }}
+                        </div>
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <div style="text-align: center; padding: var(--spacing-2xl); color: var(--text-tertiary);">
+                    <i class="far fa-comment-dots" style="font-size: 3rem; margin-bottom: var(--spacing-md);"></i>
+                    <p>還沒有評論，成為第一個留言的人吧！</p>
+                </div>
+                {% endif %}
+            </section>
+
+        </div>
+    </div>
+</article>
+
+{% include "footer.html" %}

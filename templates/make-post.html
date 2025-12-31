@@ -1,0 +1,92 @@
+{% include "header.html" %}
+
+<!-- 主視覺區 -->
+<header class="masthead" style="background-image: url('{{ url_for('static', filename='img/edit-bg.jpg') }}')">
+  <div class="overlay"></div>
+  <div class="container">
+    <div class="page-heading animate-fade-in-up">
+      {% if is_edit %}
+      <h1>編輯文章</h1>
+      <span class="subheading">修改您的作品</span>
+      {% else %}
+      <h1>新增文章</h1>
+      <span class="subheading">分享您的想法！</span>
+      {% endif %}
+    </div>
+  </div>
+</header>
+
+<!-- 文章編輯表單 -->
+<main class="container">
+  <div class="content-container animate-fade-in-up" style="animation-delay: 0.2s">
+
+    <div
+      style="background: var(--bg-glass); border: 1px solid var(--border-glass); border-radius: var(--radius-xl); padding: var(--spacing-2xl);">
+      <form method="POST" novalidate>
+        {{ form.hidden_tag() }}
+
+        <div class="form-group">
+          <label for="title">{{ form.title.label.text }}</label>
+          <input type="text" class="form-control {% if form.title.errors %}is-invalid{% endif %}" id="title"
+            name="title" placeholder="輸入吸引人的標題" value="{{ form.title.data or '' }}" required>
+          {% if form.title.errors %}
+          <div class="invalid-feedback">
+            {% for error in form.title.errors %}{{ error }}{% endfor %}
+          </div>
+          {% endif %}
+        </div>
+
+        <div class="form-group">
+          <label for="subtitle">{{ form.subtitle.label.text }}</label>
+          <input type="text" class="form-control {% if form.subtitle.errors %}is-invalid{% endif %}" id="subtitle"
+            name="subtitle" placeholder="簡短描述文章內容" value="{{ form.subtitle.data or '' }}" required>
+          {% if form.subtitle.errors %}
+          <div class="invalid-feedback">
+            {% for error in form.subtitle.errors %}{{ error }}{% endfor %}
+          </div>
+          {% endif %}
+        </div>
+
+        <div class="form-group">
+          <label for="img_url">{{ form.img_url.label.text }}</label>
+          <input type="url" class="form-control {% if form.img_url.errors %}is-invalid{% endif %}" id="img_url"
+            name="img_url" placeholder="https://example.com/image.jpg" value="{{ form.img_url.data or '' }}" required>
+          {% if form.img_url.errors %}
+          <div class="invalid-feedback">
+            {% for error in form.img_url.errors %}{{ error }}{% endfor %}
+          </div>
+          {% endif %}
+          <small style="color: var(--text-tertiary); display: block; margin-top: var(--spacing-xs);">
+            建議使用 Unsplash 等免費圖庫網站
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="body">{{ form.body.label.text }}</label>
+          {{ ckeditor.load() }}
+          {{ ckeditor.config(name='body') }}
+          {{ form.body(class="form-control") }}
+          {% if form.body.errors %}
+          <div class="invalid-feedback" style="display: block;">
+            {% for error in form.body.errors %}{{ error }}{% endfor %}
+          </div>
+          {% endif %}
+        </div>
+
+        <div class="form-group"
+          style="margin-top: var(--spacing-xl); display: flex; gap: var(--spacing-md); justify-content: flex-end;">
+          <a href="{{ url_for('get_all_posts') }}" class="btn btn-secondary">
+            <i class="fas fa-times"></i> 取消
+          </a>
+          <button type="submit" class="btn btn-primary">
+            <i class="fas fa-save"></i>
+            {% if is_edit %}儲存變更{% else %}發布文章{% endif %}
+          </button>
+        </div>
+      </form>
+    </div>
+
+  </div>
+</main>
+
+{% include "footer.html" %}
